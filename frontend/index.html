@@ -38,6 +38,15 @@
         <p id="success-status" role="status" aria-live="polite" hidden>Sentence submitted successfully.</p>
         <p id="error-status" role="alert" aria-live="assertive" hidden></p>
       </section>
+
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">Result</h2>
+        <div id="sentiment-result" role="status" aria-live="polite" hidden>
+          <p id="sentiment-emoji" aria-hidden="true"></p>
+          <p id="sentiment-label"></p>
+          <p id="sentiment-confidence"></p>
+        </div>
+      </section>
     </main>
     <script src="/static/app.js"></script>
   </body>

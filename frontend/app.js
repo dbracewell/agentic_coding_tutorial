@@ -3,12 +3,45 @@ const sentenceInput = document.querySelector("#sentence-input");
 const loadingStatus = document.querySelector("#loading-status");
 const successStatus = document.querySelector("#success-status");
 const errorStatus = document.querySelector("#error-status");
+const sentimentResult = document.querySelector("#sentiment-result");
+const sentimentEmoji = document.querySelector("#sentiment-emoji");
+const sentimentLabel = document.querySelector("#sentiment-label");
+const sentimentConfidence = document.querySelector("#sentiment-confidence");
+
+const emojiByLabel = {
+  positive: "🙂",
+  neutral: "😐",
+  negative: "🙁",
+};
 
 const hideStatuses = () => {
   loadingStatus.hidden = true;
   successStatus.hidden = true;
   errorStatus.hidden = true;
   errorStatus.textContent = "";
+};
+
+const clearResult = () => {
+  sentimentResult.hidden = true;
+  sentimentResult.dataset.sentiment = "";
+  sentimentEmoji.textContent = "";
+  sentimentLabel.textContent = "";
+  sentimentConfidence.textContent = "";
+};
+
+const showResult = (label, confidence) => {
+  const emoji = emojiByLabel[label] ?? "🧠";
+
+  sentimentResult.hidden = false;
+  sentimentResult.dataset.sentiment = label;
+  sentimentEmoji.textContent = emoji;
+  sentimentLabel.textContent = `Sentiment: ${label}`;
+
+  if (typeof confidence === "number") {
+    sentimentConfidence.textContent = `Confidence: ${(confidence * 100).toFixed(1)}%`;
+  } else {
+    sentimentConfidence.textContent = "Confidence: N/A";
+  }
 };
 
 const setLoading = () => {
@@ -34,11 +67,13 @@ const handleSubmit = async (event) => {
   const sentence = sentenceInput.value.trim();
 
   if (!sentence) {
+    clearResult();
     setError("Please enter a sentence before submitting.");
     return;
   }
 
   try {
+    clearResult();
     setLoading();
 
     const response = await fetch("/api/sentiment", {
@@ -61,14 +96,18 @@ const handleSubmit = async (event) => {
     }
 
     const label = payload?.label;
+    const confidence = payload?.confidence;
+
     if (typeof label !== "string") {
       setError("Unexpected response from server.");
       return;
     }
 
+    showResult(label, typeof confidence === "number" ? confidence : null);
     setSuccess(`Sentence submitted successfully. Detected sentiment: ${label}.`);
   } catch (error) {
     console.error(error);
+    clearResult();
     setError("Could not reach the backend. Please try again.");
   }
 };

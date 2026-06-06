@@ -122,7 +122,8 @@ button:active {
 
 #loading-status,
 #success-status,
-#error-status {
+#error-status,
+#sentiment-result {
   margin: 0.6rem 0 0;
   border-radius: 10px;
   border: 1px solid transparent;
@@ -145,6 +146,37 @@ button:active {
   background: var(--status-error-bg);
   border-color: #ffc2cf;
   color: var(--status-error-text);
+}
+
+#sentiment-result {
+  background: #f4f6ff;
+  border-color: #d4dcff;
+}
+
+#sentiment-result[data-sentiment="positive"] {
+  background: #e8fbf2;
+  border-color: #b9efda;
+}
+
+#sentiment-result[data-sentiment="neutral"] {
+  background: #fff8e7;
+  border-color: #f5d48f;
+}
+
+#sentiment-result[data-sentiment="negative"] {
+  background: #ffecef;
+  border-color: #ffc2cf;
+}
+
+#sentiment-emoji {
+  margin: 0;
+  font-size: 2rem;
+}
+
+#sentiment-label,
+#sentiment-confidence {
+  margin: 0.3rem 0 0;
+  font-weight: 600;
 }
 
 main::after {

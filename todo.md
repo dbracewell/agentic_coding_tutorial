@@ -68,10 +68,10 @@
 - [x] (DONE) Add unit tests with mocks/fakes around model inference paths
 
 ### US-011: Frontend sentiment result rendering with emoji
-- [ ] (TODO) Add result container/markup in `frontend/index.html`
-- [ ] (TODO) Add result rendering/mapping logic in `frontend/app.js`
-- [ ] (TODO) Add CSS styles in `frontend/styles.css` for result states
-- [ ] (TODO) Validate behavior for positive/neutral/negative and error scenarios
+- [x] (DONE) Add result container/markup in `frontend/index.html`
+- [x] (DONE) Add result rendering/mapping logic in `frontend/app.js`
+- [x] (DONE) Add CSS styles in `frontend/styles.css` for result states
+- [x] (DONE) Validate behavior for positive/neutral/negative and error scenarios
 
 ### US-012: End-to-end and integration test coverage
 - [ ] (TODO) Add backend integration tests for `/api/sentiment` request/response behavior
