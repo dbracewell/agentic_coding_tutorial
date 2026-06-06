@@ -2,6 +2,27 @@
 
 We will take a look at how to use the **Agile** methodology with agentic coding to build a simple fullstack sentiment app.
 
+## Run the App
+
+### 1) Install dependencies
+```bash
+uv sync
+```
+
+### 2) Start the FastAPI server
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+The app will be available at:
+- API base: `http://127.0.0.1:8000`
+- Health check: `http://127.0.0.1:8000/health`
+
+## Run Tests
+
+```bash
+uv run pytest -q
+```
 
 ## Prompts
 
