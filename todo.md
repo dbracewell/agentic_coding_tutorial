@@ -25,10 +25,10 @@
 - [x] (DONE) Ensure structure is ready for backend sentiment endpoint integration
 
 ### US-004: Colorful sentiment-themed styling
-- [ ] (TODO) Define color tokens/palette for sentiment-inspired theme
-- [ ] (TODO) Style layout container, typography, input controls, and submit button
-- [ ] (TODO) Style loading/success/error status blocks
-- [ ] (TODO) Add responsive rules for desktop and mobile-friendly rendering
+- [x] (DONE) Define color tokens/palette for sentiment-inspired theme
+- [x] (DONE) Style layout container, typography, input controls, and submit button
+- [x] (DONE) Style loading/success/error status blocks
+- [x] (DONE) Add responsive rules for desktop and mobile-friendly rendering
 
 ### US-005: Serve frontend from backend (FastAPI)
 - [ ] (TODO) Update `app/main.py` to mount/static serve the `frontend/` directory
