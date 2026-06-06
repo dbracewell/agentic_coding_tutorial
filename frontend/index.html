@@ -26,7 +26,7 @@
             required
             aria-describedby="sentence-help"
           ></textarea>
-          <p id="sentence-help">Enter one sentence to analyze. (Backend integration is coming next.)</p>
+          <p id="sentence-help">Enter one sentence to analyze and submit it to the backend.</p>
 
           <button type="submit" id="analyze-button">Analyze sentiment</button>
         </form>
@@ -35,7 +35,7 @@
       <section aria-labelledby="status-heading">
         <h2 id="status-heading">Status</h2>
         <p id="loading-status" role="status" aria-live="polite" hidden>Submitting sentence...</p>
-        <p id="success-status" role="status" aria-live="polite" hidden>Sentence submitted (no-op). Ready for backend hookup.</p>
+        <p id="success-status" role="status" aria-live="polite" hidden>Sentence submitted successfully.</p>
         <p id="error-status" role="alert" aria-live="assertive" hidden></p>
       </section>
     </main>

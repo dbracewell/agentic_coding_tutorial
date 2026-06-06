@@ -16,8 +16,9 @@ const setLoading = () => {
   loadingStatus.hidden = false;
 };
 
-const setSuccess = () => {
+const setSuccess = (message) => {
   hideStatuses();
+  successStatus.textContent = message;
   successStatus.hidden = false;
 };
 
@@ -40,13 +41,35 @@ const handleSubmit = async (event) => {
   try {
     setLoading();
 
-    // Placeholder no-op call for future backend sentiment endpoint integration.
-    await Promise.resolve();
+    const response = await fetch("/api/sentiment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ sentence }),
+    });
 
-    setSuccess();
+    const payload = await response.json();
+
+    if (!response.ok) {
+      const errorMessage =
+        typeof payload?.detail === "string"
+          ? payload.detail
+          : "Request failed. Please try again.";
+      setError(errorMessage);
+      return;
+    }
+
+    const label = payload?.label;
+    if (typeof label !== "string") {
+      setError("Unexpected response from server.");
+      return;
+    }
+
+    setSuccess(`Sentence submitted successfully. Detected sentiment: ${label}.`);
   } catch (error) {
     console.error(error);
-    setError("Something went wrong while submitting. Please try again.");
+    setError("Could not reach the backend. Please try again.");
   }
 };
 

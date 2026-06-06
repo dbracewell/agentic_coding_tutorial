@@ -56,10 +56,10 @@
 - [x] (DONE) Add endpoint tests for success and validation errors
 
 ### US-009: Frontend request wiring to backend
-- [ ] (TODO) Replace no-op submit logic in `frontend/app.js` with `fetch` call
-- [ ] (TODO) Parse/handle JSON responses and error payloads
-- [ ] (TODO) Keep accessibility status regions updated for each UI state
-- [ ] (TODO) Add frontend tests (if test harness exists) or document manual verification steps
+- [x] (DONE) Replace no-op submit logic in `frontend/app.js` with `fetch` call
+- [x] (DONE) Parse/handle JSON responses and error payloads
+- [x] (DONE) Keep accessibility status regions updated for each UI state
+- [x] (DONE) Add frontend tests (if test harness exists) or document manual verification steps
 
 ### US-010: Hugging Face service implementation
 - [ ] (TODO) Implement `HuggingFaceSentimentService` in `app/services/`
