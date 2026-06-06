@@ -7,8 +7,8 @@ Deliver end-to-end sentiment prediction flow by introducing a sentiment service 
 1. Define a `SentimentService` interface/protocol.
 2. Add a simple neutral-only implementation.
 3. Add backend sentiment API endpoint(s) that use the service.
-4. Implement `HuggingFaceSentimentService` for real model inference.
-5. Connect frontend submission flow to backend sentiment endpoint(s).
+4. Connect frontend submission flow to backend sentiment endpoint(s).
+5. Implement `HuggingFaceSentimentService` for real model inference.
 6. Display sentiment result with sentiment-specific emoji in UI.
 7. Add integration tests for backend and frontend flow.
 
@@ -62,24 +62,7 @@ Deliver end-to-end sentiment prediction flow by introducing a sentiment service 
 
 ---
 
-### US-009: Hugging Face service implementation
-**As a developer, I want a `HuggingFaceSentimentService` so that the app can produce real model-based sentiment predictions.**
-
-**Acceptance Criteria**
-- Service loads/configures a Hugging Face sentiment model.
-- Service maps model output to app-level labels (`positive`, `negative`, `neutral`).
-- Errors from model loading/inference are handled explicitly.
-- Service can be selected/configured without breaking existing API contract.
-
-**Tasks**
-- Implement `HuggingFaceSentimentService` in `app/services/`.
-- Add model label mapping strategy (including neutral handling policy).
-- Add configuration option/env var for implementation selection.
-- Add unit tests with mocks/fakes around model inference paths.
-
----
-
-### US-010: Frontend request wiring to backend
+### US-009: Frontend request wiring to backend
 **As a user, I want submit action to call the backend sentiment endpoint so that my sentence is analyzed.**
 
 **Acceptance Criteria**
@@ -93,6 +76,23 @@ Deliver end-to-end sentiment prediction flow by introducing a sentiment service 
 - Parse/handle JSON responses and error payloads.
 - Keep accessibility status regions updated for each UI state.
 - Add frontend tests (if test harness exists) or document manual verification steps.
+
+---
+
+### US-010: Hugging Face service implementation
+**As a developer, I want a `HuggingFaceSentimentService` so that the app can produce real model-based sentiment predictions.**
+
+**Acceptance Criteria**
+- Service loads/configures a Hugging Face sentiment model.
+- Service maps model output to app-level labels (`positive`, `negative`, `neutral`).
+- Errors from model loading/inference are handled explicitly.
+- Service can be selected/configured without breaking existing API contract.
+
+**Tasks**
+- Implement `HuggingFaceSentimentService` in `app/services/`.
+- Add model label mapping strategy (including neutral handling policy).
+- Add configuration option/env var for implementation selection.
+- Add unit tests with mocks/fakes around model inference paths.
 
 ---
 
