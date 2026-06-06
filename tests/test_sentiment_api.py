@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app, get_sentiment_service
 from app.models import SentimentLabel, SentimentResult
-from app.services import SentimentService
+from app.services import NeutralSentimentService, SentimentService
 
 client = TestClient(app)
 
@@ -18,8 +18,10 @@ class PositiveTestService(SentimentService):
         return SentimentResult(label=SentimentLabel.POSITIVE, confidence=0.91)
 
 
-def test_sentiment_endpoint_returns_neutral_with_default_service() -> None:
-    """Default configured service should currently return neutral sentiment."""
+def test_sentiment_endpoint_returns_neutral_with_injected_neutral_service() -> None:
+    """Endpoint should return neutral when NeutralSentimentService is configured."""
+
+    app.state.sentiment_service = NeutralSentimentService()
 
     response = client.post("/api/sentiment", json={"sentence": "I like this tutorial"})
 

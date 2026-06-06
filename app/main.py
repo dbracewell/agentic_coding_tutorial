@@ -32,7 +32,7 @@ INDEX_FILE = FRONTEND_DIR / "index.html"
 def build_sentiment_service() -> SentimentService:
     """Build sentiment service based on environment configuration."""
 
-    provider = os.getenv("SENTIMENT_SERVICE_PROVIDER", "neutral").strip().lower()
+    provider = os.getenv("SENTIMENT_SERVICE_PROVIDER", "huggingface").strip().lower()
 
     if provider == "neutral":
         return NeutralSentimentService()
@@ -52,7 +52,7 @@ def build_sentiment_service() -> SentimentService:
     raise RuntimeError(f"Unsupported SENTIMENT_SERVICE_PROVIDER: {provider}")
 
 
-app.state.sentiment_service = build_sentiment_service()
+app.state.sentiment_service = None
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
@@ -60,7 +60,12 @@ app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 def get_sentiment_service() -> SentimentService:
     """Return the configured sentiment service instance."""
 
-    return app.state.sentiment_service
+    service = app.state.sentiment_service
+    if service is None:
+        service = build_sentiment_service()
+        app.state.sentiment_service = service
+
+    return service
 
 
 @app.get("/", include_in_schema=False)

@@ -33,7 +33,7 @@ uv run pytest -q
 2. Open `http://127.0.0.1:8000` in the browser.
 3. Enter a sentence and click **Analyze sentiment**.
 4. Confirm you see a success status that includes:
-   - `Detected sentiment: neutral.`
+   - `Detected sentiment: <label>.`
 5. Try submitting an empty value and confirm validation error text appears.
 6. (Optional) Stop the backend and submit again to confirm network error handling.
 

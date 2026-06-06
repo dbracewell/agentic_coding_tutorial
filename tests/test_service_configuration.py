@@ -6,14 +6,28 @@ from app.main import build_sentiment_service
 from app.services import NeutralSentimentService
 
 
-def test_build_sentiment_service_defaults_to_neutral(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Neutral service should be selected by default when provider is unset."""
+def test_build_sentiment_service_defaults_to_huggingface(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Hugging Face service should be selected by default when provider is unset."""
+
+    captured: dict[str, object] = {}
+
+    class FakeHuggingFaceService:
+        def __init__(self, model_name: str, neutral_threshold: float) -> None:
+            captured["model_name"] = model_name
+            captured["neutral_threshold"] = neutral_threshold
 
     monkeypatch.delenv("SENTIMENT_SERVICE_PROVIDER", raising=False)
+    monkeypatch.setattr("app.main.HuggingFaceSentimentService", FakeHuggingFaceService)
 
     service = build_sentiment_service()
 
-    assert isinstance(service, NeutralSentimentService)
+    assert isinstance(service, FakeHuggingFaceService)
+    assert captured == {
+        "model_name": "distilbert-base-uncased-finetuned-sst-2-english",
+        "neutral_threshold": 0.6,
+    }
 
 
 def test_build_sentiment_service_rejects_unknown_provider(
