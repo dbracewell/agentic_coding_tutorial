@@ -1,0 +1,16 @@
+# Agentic AI Coding Tutorial
+
+We will take a look at how to use the **Agile** methodology with agentic coding to build a simple fullstack sentiment app.
+
+
+## Prompts
+
+### AGENTS.md
+
+```
+Create an AGENTS.md file for a web app that will take sentences from users and determine the sentiment (positive, negative, or neutral). The tech stack will Python using FastAPI, Huggingface + PyTorch, HTML, CSS & JS for front end. All python code should use type hints and best practices.  
+
+We will use an agile methodology.  We will break down the project into epics which are stored in the epics folder. Each epic is named EPIC-<NUMBER>-<DESCRIPTION>.md  and is be made up of one or more user stories. Every time an epic is created the user stories and related tasks are copied as a checklist of items into todo.md in the project root (keep previous epics, stories and tasks in place so the user can see the progress). We should work on ONE and only ONE user story at a time. When a user story is started, create a git feature branch if in a git repository. As the user story is being worked on the tasks in todo.md should be updated and marked as in progress or completed. A user story is done, when all tasks are completed and all tests pass. After you think the story is complete confirm with the user and on confirmation merge the feature branch back into main.  An epic is done when all user stories are completed. After an epic is done inform the user and suggest the next plan (epic) to build.
+```
+
+
