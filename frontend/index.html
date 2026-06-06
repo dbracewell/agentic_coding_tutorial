@@ -8,8 +8,36 @@
   </head>
   <body>
     <main>
-      <h1>Sentiment App</h1>
-      <p>Frontend scaffold initialized.</p>
+      <header>
+        <h1>Sentiment App</h1>
+        <p>Type a sentence and submit it for sentiment analysis.</p>
+      </header>
+
+      <section aria-labelledby="sentence-form-heading">
+        <h2 id="sentence-form-heading">Analyze your sentence</h2>
+
+        <form id="sentence-form" novalidate>
+          <label for="sentence-input">Sentence</label>
+          <textarea
+            id="sentence-input"
+            name="sentence"
+            rows="4"
+            placeholder="Example: I absolutely loved this product!"
+            required
+            aria-describedby="sentence-help"
+          ></textarea>
+          <p id="sentence-help">Enter one sentence to analyze. (Backend integration is coming next.)</p>
+
+          <button type="submit" id="analyze-button">Analyze sentiment</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="status-heading">
+        <h2 id="status-heading">Status</h2>
+        <p id="loading-status" role="status" aria-live="polite" hidden>Submitting sentence...</p>
+        <p id="success-status" role="status" aria-live="polite" hidden>Sentence submitted (no-op). Ready for backend hookup.</p>
+        <p id="error-status" role="alert" aria-live="assertive" hidden></p>
+      </section>
     </main>
     <script src="app.js"></script>
   </body>
