@@ -50,10 +50,10 @@
 - [x] (DONE) Add unit tests for normal and edge-case input behavior
 
 ### US-008: Backend sentiment endpoint using service abstraction
-- [ ] (TODO) Add API request/response schemas in `app/models/` (or `app/api/` per module layout)
-- [ ] (TODO) Implement sentiment route (e.g., `POST /api/sentiment`)
-- [ ] (TODO) Wire service dependency in app startup/configuration
-- [ ] (TODO) Add endpoint tests for success and validation errors
+- [x] (DONE) Add API request/response schemas in `app/models/` (or `app/api/` per module layout)
+- [x] (DONE) Implement sentiment route (e.g., `POST /api/sentiment`)
+- [x] (DONE) Wire service dependency in app startup/configuration
+- [x] (DONE) Add endpoint tests for success and validation errors
 
 ### US-009: Hugging Face service implementation
 - [ ] (TODO) Implement `HuggingFaceSentimentService` in `app/services/`
