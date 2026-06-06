@@ -9,9 +9,9 @@
 - [x] (DONE) Verify structure aligns with `AGENTS.md`
 
 ### US-002: uv + dependencies + FastAPI health check
-- [ ] (TODO) Initialize project with uv using Python 3.13
-- [ ] (TODO) Add dependencies: `fastapi`, `uvicorn`, `transformers`, `torch`
-- [ ] (TODO) Add dev dependency: `pytest` (optional)
-- [ ] (TODO) Implement minimal FastAPI app in `app/main.py`
-- [ ] (TODO) Add `GET /health` endpoint returning HTTP 200 + JSON status
-- [ ] (TODO) Validate app startup and `/health` endpoint response
+- [x] (DONE) Initialize project with uv using Python 3.13
+- [x] (DONE) Add dependencies: `fastapi`, `uvicorn`, `transformers`, `torch`
+- [x] (DONE) Add dev dependency: `pytest` (optional)
+- [x] (DONE) Implement minimal FastAPI app in `app/main.py`
+- [x] (DONE) Add `GET /health` endpoint returning HTTP 200 + JSON status
+- [x] (DONE) Validate app startup and `/health` endpoint response
