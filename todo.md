@@ -62,10 +62,10 @@
 - [x] (DONE) Add frontend tests (if test harness exists) or document manual verification steps
 
 ### US-010: Hugging Face service implementation
-- [ ] (TODO) Implement `HuggingFaceSentimentService` in `app/services/`
-- [ ] (TODO) Add model label mapping strategy (including neutral handling policy)
-- [ ] (TODO) Add configuration option/env var for implementation selection
-- [ ] (TODO) Add unit tests with mocks/fakes around model inference paths
+- [x] (DONE) Implement `HuggingFaceSentimentService` in `app/services/`
+- [x] (DONE) Add model label mapping strategy (including neutral handling policy)
+- [x] (DONE) Add configuration option/env var for implementation selection
+- [x] (DONE) Add unit tests with mocks/fakes around model inference paths
 
 ### US-011: Frontend sentiment result rendering with emoji
 - [ ] (TODO) Add result container/markup in `frontend/index.html`

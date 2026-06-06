@@ -1,5 +1,6 @@
 """FastAPI application entrypoint."""
 
+import os
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -8,7 +9,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from app.models import SentimentRequest, SentimentResponse
-from app.services import NeutralSentimentService, SentimentService
+from app.services import (
+    HuggingFaceSentimentService,
+    NeutralSentimentService,
+    SentimentService,
+)
 
 
 class HealthResponse(BaseModel):
@@ -22,7 +27,32 @@ app = FastAPI(title="Sentiment App API")
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 INDEX_FILE = FRONTEND_DIR / "index.html"
 
-app.state.sentiment_service = NeutralSentimentService()
+
+
+def build_sentiment_service() -> SentimentService:
+    """Build sentiment service based on environment configuration."""
+
+    provider = os.getenv("SENTIMENT_SERVICE_PROVIDER", "neutral").strip().lower()
+
+    if provider == "neutral":
+        return NeutralSentimentService()
+
+    if provider == "huggingface":
+        model_name = os.getenv(
+            "HF_SENTIMENT_MODEL",
+            "distilbert-base-uncased-finetuned-sst-2-english",
+        ).strip()
+        neutral_threshold = float(os.getenv("HF_NEUTRAL_THRESHOLD", "0.6"))
+
+        return HuggingFaceSentimentService(
+            model_name=model_name,
+            neutral_threshold=neutral_threshold,
+        )
+
+    raise RuntimeError(f"Unsupported SENTIMENT_SERVICE_PROVIDER: {provider}")
+
+
+app.state.sentiment_service = build_sentiment_service()
 
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
