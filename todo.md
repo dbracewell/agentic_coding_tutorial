@@ -55,17 +55,17 @@
 - [x] (DONE) Wire service dependency in app startup/configuration
 - [x] (DONE) Add endpoint tests for success and validation errors
 
-### US-009: Hugging Face service implementation
-- [ ] (TODO) Implement `HuggingFaceSentimentService` in `app/services/`
-- [ ] (TODO) Add model label mapping strategy (including neutral handling policy)
-- [ ] (TODO) Add configuration option/env var for implementation selection
-- [ ] (TODO) Add unit tests with mocks/fakes around model inference paths
-
-### US-010: Frontend request wiring to backend
+### US-009: Frontend request wiring to backend
 - [ ] (TODO) Replace no-op submit logic in `frontend/app.js` with `fetch` call
 - [ ] (TODO) Parse/handle JSON responses and error payloads
 - [ ] (TODO) Keep accessibility status regions updated for each UI state
 - [ ] (TODO) Add frontend tests (if test harness exists) or document manual verification steps
+
+### US-010: Hugging Face service implementation
+- [ ] (TODO) Implement `HuggingFaceSentimentService` in `app/services/`
+- [ ] (TODO) Add model label mapping strategy (including neutral handling policy)
+- [ ] (TODO) Add configuration option/env var for implementation selection
+- [ ] (TODO) Add unit tests with mocks/fakes around model inference paths
 
 ### US-011: Frontend sentiment result rendering with emoji
 - [ ] (TODO) Add result container/markup in `frontend/index.html`
