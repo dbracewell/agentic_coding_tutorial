@@ -35,3 +35,46 @@
 - [x] (DONE) Add route for `/` that returns the frontend page
 - [x] (DONE) Verify `frontend/styles.css` and `frontend/app.js` are accessible when served via backend
 - [x] (DONE) Validate `/` and `/health` behavior via local run/tests
+
+## EPIC-003: Sentiment Inference, API Wiring, and UI Results
+
+### US-006: Sentiment service abstraction
+- [x] (DONE) Define sentiment label/type model in `app/models/`
+- [x] (DONE) Define `SentimentService` protocol/interface in `app/services/`
+- [x] (DONE) Add docstrings and type hints for all contract methods
+- [x] (DONE) Add unit test(s) validating contract usage expectations
+
+### US-007: Neutral baseline implementation
+- [ ] (TODO) Create `NeutralSentimentService` in `app/services/`
+- [ ] (TODO) Implement deterministic neutral response
+- [ ] (TODO) Add unit tests for normal and edge-case input behavior
+
+### US-008: Backend sentiment endpoint using service abstraction
+- [ ] (TODO) Add API request/response schemas in `app/models/` (or `app/api/` per module layout)
+- [ ] (TODO) Implement sentiment route (e.g., `POST /api/sentiment`)
+- [ ] (TODO) Wire service dependency in app startup/configuration
+- [ ] (TODO) Add endpoint tests for success and validation errors
+
+### US-009: Hugging Face service implementation
+- [ ] (TODO) Implement `HuggingFaceSentimentService` in `app/services/`
+- [ ] (TODO) Add model label mapping strategy (including neutral handling policy)
+- [ ] (TODO) Add configuration option/env var for implementation selection
+- [ ] (TODO) Add unit tests with mocks/fakes around model inference paths
+
+### US-010: Frontend request wiring to backend
+- [ ] (TODO) Replace no-op submit logic in `frontend/app.js` with `fetch` call
+- [ ] (TODO) Parse/handle JSON responses and error payloads
+- [ ] (TODO) Keep accessibility status regions updated for each UI state
+- [ ] (TODO) Add frontend tests (if test harness exists) or document manual verification steps
+
+### US-011: Frontend sentiment result rendering with emoji
+- [ ] (TODO) Add result container/markup in `frontend/index.html`
+- [ ] (TODO) Add result rendering/mapping logic in `frontend/app.js`
+- [ ] (TODO) Add CSS styles in `frontend/styles.css` for result states
+- [ ] (TODO) Validate behavior for positive/neutral/negative and error scenarios
+
+### US-012: End-to-end and integration test coverage
+- [ ] (TODO) Add backend integration tests for `/api/sentiment` request/response behavior
+- [ ] (TODO) Add tests for service selection/configuration paths
+- [ ] (TODO) Add integration checks for frontend-served app + API behavior (where practical)
+- [ ] (TODO) Run and document all test results for the epic
