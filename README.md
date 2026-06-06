@@ -34,8 +34,12 @@ uv run pytest -q
 3. Enter a sentence and click **Analyze sentiment**.
 4. Confirm you see a success status that includes:
    - `Detected sentiment: <label>.`
-5. Try submitting an empty value and confirm validation error text appears.
-6. (Optional) Stop the backend and submit again to confirm network error handling.
+5. Confirm the **Result** section appears with sentiment text, confidence, and emoji:
+   - positive → 🙂
+   - neutral → 😐
+   - negative → 🙁
+6. Try submitting an empty value and confirm validation error text appears.
+7. (Optional) Stop the backend and submit again to confirm network error handling.
 
 ## Prompts
 
