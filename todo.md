@@ -45,9 +45,9 @@
 - [x] (DONE) Add unit test(s) validating contract usage expectations
 
 ### US-007: Neutral baseline implementation
-- [ ] (TODO) Create `NeutralSentimentService` in `app/services/`
-- [ ] (TODO) Implement deterministic neutral response
-- [ ] (TODO) Add unit tests for normal and edge-case input behavior
+- [x] (DONE) Create `NeutralSentimentService` in `app/services/`
+- [x] (DONE) Implement deterministic neutral response
+- [x] (DONE) Add unit tests for normal and edge-case input behavior
 
 ### US-008: Backend sentiment endpoint using service abstraction
 - [ ] (TODO) Add API request/response schemas in `app/models/` (or `app/api/` per module layout)
