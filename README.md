@@ -24,6 +24,19 @@ The app will be available at:
 uv run pytest -q
 ```
 
+## Manual Verification (US-009 frontend wiring)
+
+1. Start the app:
+   ```bash
+   uv run uvicorn app.main:app --reload
+   ```
+2. Open `http://127.0.0.1:8000` in the browser.
+3. Enter a sentence and click **Analyze sentiment**.
+4. Confirm you see a success status that includes:
+   - `Detected sentiment: neutral.`
+5. Try submitting an empty value and confirm validation error text appears.
+6. (Optional) Stop the backend and submit again to confirm network error handling.
+
 ## Prompts
 
 ### AGENTS.md
