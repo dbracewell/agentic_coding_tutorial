@@ -31,7 +31,7 @@
 - [x] (DONE) Add responsive rules for desktop and mobile-friendly rendering
 
 ### US-005: Serve frontend from backend (FastAPI)
-- [ ] (TODO) Update `app/main.py` to mount/static serve the `frontend/` directory
-- [ ] (TODO) Add route for `/` that returns the frontend page
-- [ ] (TODO) Verify `frontend/styles.css` and `frontend/app.js` are accessible when served via backend
-- [ ] (TODO) Validate `/` and `/health` behavior via local run/tests
+- [x] (DONE) Update `app/main.py` to mount/static serve the `frontend/` directory
+- [x] (DONE) Add route for `/` that returns the frontend page
+- [x] (DONE) Verify `frontend/styles.css` and `frontend/app.js` are accessible when served via backend
+- [x] (DONE) Validate `/` and `/health` behavior via local run/tests
