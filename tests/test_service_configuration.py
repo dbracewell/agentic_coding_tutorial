@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.main import build_sentiment_service
+from app.main import app, build_sentiment_service, get_sentiment_service
 from app.services import NeutralSentimentService
 
 
@@ -62,3 +62,33 @@ def test_build_sentiment_service_uses_huggingface_provider(
 
     assert isinstance(service, FakeHuggingFaceService)
     assert captured == {"model_name": "my/fake-model", "neutral_threshold": 0.73}
+
+
+def test_get_sentiment_service_builds_once_and_caches(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Lazy accessor should build service once then reuse cached instance."""
+
+    class FakeService:
+        pass
+
+    fake_service = FakeService()
+    call_count = {"count": 0}
+
+    def fake_builder() -> FakeService:
+        call_count["count"] += 1
+        return fake_service
+
+    original_service = app.state.sentiment_service
+    app.state.sentiment_service = None
+    monkeypatch.setattr("app.main.build_sentiment_service", fake_builder)
+
+    try:
+        first = get_sentiment_service()
+        second = get_sentiment_service()
+    finally:
+        app.state.sentiment_service = original_service
+
+    assert first is fake_service
+    assert second is fake_service
+    assert call_count["count"] == 1

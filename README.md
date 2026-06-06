@@ -24,6 +24,18 @@ The app will be available at:
 uv run pytest -q
 ```
 
+## Automated Integration Coverage (US-012)
+
+Key integration scenarios are covered in:
+- `tests/test_integration_sentiment_flow.py`
+- `tests/test_service_configuration.py`
+
+These include:
+- successful sentiment API contract responses
+- invalid input and backend failure paths
+- frontend page/static asset serving checks
+- service selection + lazy service initialization behavior
+
 ## Manual Verification (US-009 frontend wiring)
 
 1. Start the app:

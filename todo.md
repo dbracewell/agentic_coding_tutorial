@@ -74,7 +74,7 @@
 - [x] (DONE) Validate behavior for positive/neutral/negative and error scenarios
 
 ### US-012: End-to-end and integration test coverage
-- [ ] (TODO) Add backend integration tests for `/api/sentiment` request/response behavior
-- [ ] (TODO) Add tests for service selection/configuration paths
-- [ ] (TODO) Add integration checks for frontend-served app + API behavior (where practical)
-- [ ] (TODO) Run and document all test results for the epic
+- [x] (DONE) Add backend integration tests for `/api/sentiment` request/response behavior
+- [x] (DONE) Add tests for service selection/configuration paths
+- [x] (DONE) Add integration checks for frontend-served app + API behavior (where practical)
+- [x] (DONE) Run and document all test results for the epic
